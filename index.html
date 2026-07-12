@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerem'e Özel Bir Sürpriz 🎁</title>
+
+  <!-- Zarif, romantik hisli iki font: başlıklar için akıcı bir el yazısı, gövde metni için yumuşak bir serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= AÇILIŞ EKRANI (Hediye Kutusu) ================= -->
+  <section id="intro-screen" aria-label="Sürpriz açılış ekranı">
+    <div class="intro-bg-glow"></div>
+
+    <div class="intro-content">
+      <button id="gift-box" aria-label="Hediyeyi açmak için tıkla">
+        <div class="gift-box-wrap">
+          <!-- Kutu gövdesi -->
+          <div class="box-body">
+            <div class="box-ribbon-v"></div>
+            <div class="box-ribbon-h"></div>
+          </div>
+          <!-- Kutu kapağı (açılırken kalkacak) -->
+          <div class="box-lid">
+            <div class="box-bow">🎀</div>
+          </div>
+        </div>
+      </button>
+
+      <p class="intro-title">🎁 “Kerem’e Özel Bir Sürpriz”</p>
+      <p class="intro-subtitle">Tıklayarak aç.</p>
+    </div>
+
+    <!-- Konfeti ve kalpler buraya JS ile eklenecek -->
+    <div id="celebration-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= ANA SAYFA ================= -->
+  <main id="main-content" aria-hidden="true">
+
+    <!-- Sayfa boyunca hafifçe süzülen kalp / parıltı katmanı -->
+    <div id="floating-layer" aria-hidden="true"></div>
+
+    <!-- ---- Başlık Bölümü ---- -->
+    <header class="hero">
+      <h1 class="hero-title fade-down">Doğum Günün Kutlu Olsun Aşkımmmm</h1>
+      <p class="hero-subtitle fade-down delay-1">
+        Bugün yanında olabilmeyi çok isterdim ama bu fotoğrafların biraz olsun
+        öyle hissettireceğini umuyorum. Seni çok seviyorum sevgilim,
+        iyi ki doğdun iyi ki hayatımdasın.
+      </p>
+    </header>
+
+    <!-- ---- Fotoğraf Bölümü ---- -->
+    <section class="gallery" aria-label="Anılarımız">
+      <div class="polaroid tilt-left fade-up">
+        <div class="polaroid-photo">
+          <img src="images/photo1.jpg" alt="İlk fotoğrafımız" loading="lazy">
+        </div>
+        <p class="polaroid-caption">İlk fotoğrafımız</p>
+      </div>
+
+      <div class="polaroid tilt-right fade-up delay-1">
+        <div class="polaroid-photo">
+          <img src="images/photo2.jpg" alt="En sevdiğim halimiz" loading="lazy">
+        </div>
+        <p class="polaroid-caption">En sevdiğim halimiz</p>
+      </div>
+
+      <div class="polaroid tilt-left-soft fade-up delay-2">
+        <div class="polaroid-photo">
+          <img src="images/photo3.jpg" alt="Baktıkça özlediğim anımız" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Baktıkça özlediğim anımız</p>
+      </div>
+    </section>
+
+    <!-- ---- Müzik Bölümü ---- -->
+    <section class="music-section fade-up">
+      <button id="music-toggle" class="music-btn" aria-pressed="false">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Müziği Başlat</span>
+      </button>
+      <audio id="bg-audio" src="music/instant-crush.mp3" loop preload="none"></audio>
+    </section>
+
+    <!-- ---- Alt İmza ---- -->
+    <footer class="signature fade-up">
+      <p>Berf ❤️</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

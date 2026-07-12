@@ -1,0 +1,535 @@
+/* ==========================================================================
+   KEREM'E ÖZEL DOĞUM GÜNÜ SAYFASI
+   Renk paleti: beyaz + pastel açık yeşil + pastel açık pembe
+   Stil: glassmorphism, yumuşak gölgeler, geniş boşluklar, zarif tipografi
+   ========================================================================== */
+
+:root {
+  /* --- Ana renkler --- */
+  --color-white: #ffffff;
+  --color-cream: #fffdfb;
+  --color-pink: #ffd9e6;
+  --color-pink-soft: #ffeef4;
+  --color-green: #d7f2e3;
+  --color-green-soft: #eefbf3;
+  --color-text: #4a4552;
+  --color-text-soft: #6f6a78;
+  --color-accent: #f3b6cd;
+  --color-accent-2: #a8dfc0;
+
+  /* --- Gölgeler --- */
+  --shadow-soft: 0 20px 60px rgba(180, 150, 170, 0.18);
+  --shadow-card: 0 12px 30px rgba(160, 140, 150, 0.22);
+
+  /* --- Tipografi --- */
+  --font-display: 'Parisienne', cursive;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Cormorant Garamond', serif;
+
+  /* --- Geçiş süreleri --- */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: linear-gradient(160deg, var(--color-green-soft) 0%, var(--color-cream) 45%, var(--color-pink-soft) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Erişilebilirlik: hareket azaltmayı tercih edenler için */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   AÇILIŞ EKRANI (Hediye Kutusu)
+   ========================================================================== */
+
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-green-soft) 0%, var(--color-cream) 50%, var(--color-pink-soft) 100%);
+  transition: opacity 1.1s var(--ease-soft), visibility 1.1s var(--ease-soft);
+  overflow: hidden;
+}
+
+#intro-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Kutu açıldığında arka planın yumuşakça aydınlanması */
+.intro-bg-glow {
+  position: absolute;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 217, 230, 0.35) 40%, rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 1.4s var(--ease-soft), transform 1.4s var(--ease-soft);
+  pointer-events: none;
+}
+
+.intro-bg-glow.lit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+  transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft);
+}
+
+.intro-content.fading {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+/* --- Hediye kutusu --- */
+#gift-box {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2rem;
+}
+
+.gift-box-wrap {
+  position: relative;
+  width: 160px;
+  height: 150px;
+  margin: 0 auto;
+  perspective: 800px;
+  animation: box-float 3.6s ease-in-out infinite;
+}
+
+@keyframes box-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.box-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--color-pink) 0%, var(--color-green) 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.box-ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: var(--color-white);
+  opacity: 0.85;
+  transform: translateX(-50%);
+  border-radius: 6px;
+}
+
+.box-ribbon-h {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  height: 18px;
+  background: var(--color-white);
+  opacity: 0.85;
+  border-radius: 6px;
+}
+
+.box-lid {
+  position: absolute;
+  top: 6px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffe3ec 0%, #dff6e8 100%);
+  box-shadow: 0 8px 18px rgba(180, 150, 170, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-soft), opacity 0.6s ease 0.5s;
+}
+
+.box-bow {
+  font-size: 1.6rem;
+  transform: translateY(-4px);
+}
+
+/* Kutu açıldığında kapağın kalkması */
+.gift-box-wrap.opened .box-lid {
+  transform: rotate(-115deg) translateY(-10px);
+  opacity: 0;
+}
+
+.gift-box-wrap.opened {
+  animation: none;
+}
+
+.intro-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.intro-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-soft);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   KUTLAMA KATMANI (konfeti + kalpler)
+   ========================================================================== */
+
+#celebration-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  border-radius: 3px;
+  opacity: 0.9;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.celebration-heart {
+  position: absolute;
+  bottom: -5%;
+  font-size: 1.4rem;
+  opacity: 0.9;
+  animation: heart-rise ease-out forwards;
+}
+
+@keyframes heart-rise {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-90vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   ANA SAYFA
+   ========================================================================== */
+
+#main-content {
+  position: relative;
+  min-height: 100vh;
+  padding: 5vh 6vw 8vh;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-soft);
+}
+
+#main-content.visible {
+  opacity: 1;
+}
+
+/* --- Arka planda hafifçe süzülen kalpler --- */
+#floating-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  bottom: -8%;
+  opacity: 0.35;
+  animation: floaty linear infinite;
+  color: var(--color-accent);
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(20px) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* --- Başlık --- */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto 8vh;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.25;
+  color: var(--color-text);
+  margin-bottom: 1.6rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  color: var(--color-text-soft);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* --- Fotoğraf Galerisi (Polaroid) --- */
+.gallery {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3.5rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto 9vh;
+  padding: 2rem 0;
+}
+
+.polaroid {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 6px;
+  padding: 1rem 1rem 1.6rem;
+  width: 240px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.45s var(--ease-soft), box-shadow 0.45s var(--ease-soft);
+  cursor: default;
+}
+
+.tilt-left {
+  transform: rotate(-6deg);
+}
+
+.tilt-right {
+  transform: rotate(5deg) translateY(18px);
+}
+
+.tilt-left-soft {
+  transform: rotate(-3deg) translateY(6px);
+}
+
+.polaroid:hover {
+  transform: scale(1.06) rotate(0deg) translateY(-6px);
+  box-shadow: 0 25px 45px rgba(160, 140, 150, 0.3);
+  z-index: 2;
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-green-soft), var(--color-pink-soft));
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-text-soft);
+  margin-top: 0.9rem;
+}
+
+/* --- Müzik Bölümü --- */
+.music-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8vh;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  padding: 0.85rem 1.8rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft), background 0.3s ease;
+}
+
+.music-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(160, 140, 150, 0.28);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.music-btn.playing #music-icon {
+  animation: note-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes note-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* --- İmza --- */
+.signature {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text-soft);
+}
+
+/* ==========================================================================
+   GİRİŞ ANİMASYONLARI (ana sayfa öğeleri için)
+   ========================================================================== */
+
+.fade-down {
+  opacity: 0;
+  transform: translateY(-22px);
+  animation: fade-down-in 1s var(--ease-soft) forwards;
+}
+
+@keyframes fade-down-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: fade-up-in 1s var(--ease-soft) forwards;
+}
+
+@keyframes fade-up-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.25s; }
+.delay-2 { animation-delay: 0.5s; }
+
+/* Ana sayfa görünür olana kadar iç animasyonları başlatma */
+#main-content:not(.visible) .fade-down,
+#main-content:not(.visible) .fade-up {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .gallery {
+    gap: 2.6rem 1.4rem;
+  }
+
+  .polaroid {
+    width: 78vw;
+    max-width: 260px;
+  }
+
+  .tilt-right {
+    transform: rotate(4deg) translateY(10px);
+  }
+
+  #main-content {
+    padding: 6vh 5vw 8vh;
+  }
+
+  .intro-title {
+    font-size: 1.1rem;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .gift-box-wrap {
+    width: 130px;
+    height: 122px;
+  }
+
+  .box-body {
+    height: 82px;
+  }
+}
